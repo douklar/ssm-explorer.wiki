@@ -8,9 +8,21 @@ ssm-explorer list --help
 ssm-explorer diff --help
 ```
 
+| Command | Description |
+|---------|-------------|
+| [`check`](#check) | Verify install, config, profile & region (offline) |
+| [`list`](#list) | List all parameters under a path |
+| [`search`](#search) | Filter parameters by path or value pattern |
+| [`get`](#get) | Get a single parameter value |
+| [`browse`](#browse) | Interactively browse parameters in a TUI |
+| [`deepsearch`](#deepsearch) | Search across multiple profiles & regions at once |
+| [`diff`](#diff) | Compare parameters across paths, profiles, or regions |
+| [`export`](#export) | Export parameters to a `.env` or JSON file |
+| [`config`](#config) | View and manage local configuration |
+
 ---
 
-## `check` — Verify Install & Config
+## `check`
 
 Validates your local install, config, AWS profile names, and known SSM regions. **Offline by default** — does not call AWS APIs.
 
@@ -24,12 +36,11 @@ ssm-explorer check --profile my_profile_aws --region eu-west-1
 
 ---
 
-## `list` — List Parameters Under a Path
+## `list`
 
 Lists all parameters under a path, displayed as `ENV_VAR → value`.
 
 ```bash
-# Basic list
 ssm-explorer list /my/path/to/var \
   --profile my_profile_aws \
   --region eu-west-1
@@ -66,7 +77,7 @@ ssm-explorer list /my/path/to/var \
 
 ---
 
-## `search` — Search & Filter Parameters
+## `search`
 
 Search/filter parameters by path segment or value pattern.
 
@@ -90,7 +101,7 @@ ssm-explorer search /my/path/to/var \
 
 ---
 
-## `get` — Get a Single Parameter Value
+## `get`
 
 Retrieve the value of a single parameter by its full path.
 
@@ -102,7 +113,7 @@ ssm-explorer get /my/path/to/var/DATABASE_URL \
 
 ---
 
-## `browse` — Interactively Browse Parameters (TUI)
+## `browse`
 
 Loads all parameters from a path and opens a real-time interactive TUI. Type to filter instantly.
 
@@ -129,7 +140,7 @@ ssm-explorer browse /my/path --output value
 
 ---
 
-## `deepsearch` — Search Across Multiple Profiles & Regions
+## `deepsearch`
 
 Search for parameters simultaneously across multiple AWS profiles and regions in a single command.
 
@@ -150,17 +161,17 @@ ssm-explorer deepsearch \
 
 ---
 
-## `diff` — Compare Parameters Across Paths, Profiles, or Regions
+## `diff`
 
 Compare parameter sets across different paths, AWS accounts, or regions.
 
-### Compare Two Paths in the Same Account
+**Two paths in the same account**
 
 ```bash
 ssm-explorer diff /app/dev /app/prod --profile my_profile_aws
 ```
 
-### Compare Same Path Across Two AWS Accounts
+**Same path across two AWS accounts**
 
 ```bash
 ssm-explorer diff /app/config \
@@ -168,24 +179,16 @@ ssm-explorer diff /app/config \
   --profile-b my_prod_account
 ```
 
-### Compare Across Regions
+**Same account across regions**
 
 ```bash
-# Same account, different regions
 ssm-explorer diff /app/config \
   --profile-a default \
   --region-a us-east-1 \
   --region-b eu-west-1
-
-# Different accounts, explicit regions per account
-ssm-explorer diff /app/config \
-  --profile-a stage_account \
-  --region-a us-west-2 \
-  --profile-b prod_account \
-  --region-b eu-central-1
 ```
 
-### Compare Different Paths Across Two Accounts
+**Different paths across two accounts**
 
 ```bash
 ssm-explorer diff /app/dev/config /app/prod/config \
@@ -193,24 +196,37 @@ ssm-explorer diff /app/dev/config /app/prod/config \
   --profile-b my_prod_account
 ```
 
-### Filtering & Exclusion Options
+**Explicit region per account**
 
 ```bash
-# Exclude identical values — show differences only
+ssm-explorer diff /app/config \
+  --profile-a stage_account \
+  --region-a us-west-2 \
+  --profile-b prod_account \
+  --region-b eu-central-1
+```
+
+**Show differences only / exclude missing**
+
+```bash
+# Exclude identical values
 ssm-explorer diff /app/config \
   --profile-a stage_account \
   --profile-b prod_account \
   --region eu-west-1 \
   --exc-identicals
 
-# Exclude parameters that exist only in Source B
+# Exclude parameters that exist only in source B
 ssm-explorer diff /app/config \
   --profile-a stage_account \
   --profile-b prod_account \
   --region eu-west-1 \
   --exc-missing-a
+```
 
-# Filter to parameters whose path contains "browser"
+**Filter by path pattern**
+
+```bash
 ssm-explorer diff \
   --profile-a stage_account \
   --region-a us-west-2 \
@@ -221,7 +237,7 @@ ssm-explorer diff \
   --filter-path browser
 ```
 
-### `diff` Flag Reference
+**Flag reference**
 
 | Flag | Description |
 |------|-------------|
@@ -235,7 +251,7 @@ ssm-explorer diff \
 
 ---
 
-## `export` — Export Parameters to File
+## `export`
 
 Export parameters as a `.env` file or JSON.
 
@@ -262,7 +278,7 @@ ssm-explorer export /my/path/to/var \
 
 ---
 
-## `config` — View & Manage Configuration
+## `config`
 
 Manage your local `config.toml` directly from the CLI.
 
